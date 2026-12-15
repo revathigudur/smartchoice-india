@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SmartChoice India helps you discover useful products across electronics, home, fashion and everyday essentials.">
+<title>SmartChoice India | Smart finds for everyday life</title>
+<style>
+:root{--ink:#172033;--muted:#657084;--brand:#1457d9;--brand2:#0d3f9f;--bg:#f5f7fb;--line:#e6eaf1;--card:#fff;--accent:#ffcf4a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}.top{background:#10264d;color:#fff;text-align:center;padding:8px 16px;font-size:12px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:850;font-size:21px;letter-spacing:-.7px;white-space:nowrap}.logo span{color:var(--brand)}
+.search{flex:1;display:flex;max-width:520px;margin-left:auto}.search input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px 0 0 10px;font-size:14px;outline:none}.search button{border:0;background:var(--brand);color:white;padding:0 17px;border-radius:0 10px 10px 0;font-weight:700;cursor:pointer}
+.hero{max-width:1120px;margin:24px auto 18px;padding:0 20px}.hero-inner{background:linear-gradient(120deg,#10264d,#1e5bd2);border-radius:22px;color:#fff;padding:38px 34px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;overflow:hidden}
+.eyebrow{color:#cfe0ff;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-1.6px;margin:10px 0}.hero p{color:#e2ebff;max-width:570px;margin:0}.hero-art{text-align:center;font-size:90px;filter:drop-shadow(0 12px 18px #001b5744)}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}.disclosure{background:#fff8df;border:1px solid #f4e2a6;border-radius:12px;padding:12px 15px;font-size:12px;color:#65501b;margin:18px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 0 14px}.section-head h2{font-size:22px;margin:0;letter-spacing:-.5px}.section-head p{font-size:13px;color:var(--muted);margin:3px 0 0}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:12px;white-space:nowrap;cursor:pointer;color:#344057}.filter.active{background:#eaf1ff;border-color:#b9ceff;color:#1248b5;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.product{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .18s,box-shadow .18s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1b315012}
+.visual{height:142px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#edf3ff,#f8faff);position:relative}.tag{position:absolute;top:10px;left:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 8px;font-size:10px;font-weight:750;color:#3e4d68}
+.pbody{padding:14px;display:flex;flex-direction:column;flex:1}.category{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--brand);font-weight:800}.product h3{font-size:15px;line-height:1.3;margin:6px 0}.product p{font-size:12px;color:var(--muted);margin:0 0 14px;flex:1}.buy{display:block;text-align:center;background:var(--accent);color:#332500;text-decoration:none;padding:10px;border-radius:9px;font-size:12px;font-weight:850}.buy:hover{background:#ffc329}
+.empty{display:none;text-align:center;color:var(--muted);padding:35px;background:white;border-radius:14px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.info article{background:#fff;border:1px solid var(--line);padding:17px;border-radius:14px}.info b{display:block;margin-bottom:5px}.info p{margin:0;color:var(--muted);font-size:12px}
+footer{background:#10264d;color:#dce6fa;margin-top:38px;padding:28px 20px}.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:#fff}.foot p{font-size:12px;max-width:650px;margin:7px 0;color:#c3d0e8}.foot a{font-size:12px;color:#fff}
+dialog{border:0;border-radius:16px;max-width:520px;width:calc(100% - 28px);padding:22px;box-shadow:0 20px 70px #0004}dialog::backdrop{background:#07152c99}dialog h2{margin-top:0}dialog label{display:block;font-size:13px;font-weight:700;margin:13px 0 5px}dialog input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px}dialog button{margin-top:15px;padding:10px 15px;border:0;border-radius:8px;background:var(--brand);color:white;font-weight:700;cursor:pointer}.small{font-size:11px;color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:520px){.nav{flex-wrap:wrap;gap:10px}.logo{font-size:19px}.search{order:2;max-width:none;flex-basis:100%}.hero{margin-top:15px}.hero-inner{padding:28px 22px}.grid{gap:10px}.visual{height:115px;font-size:44px}.pbody{padding:11px}.product h3{font-size:13px}.product p{font-size:11px}.buy{font-size:11px;padding:9px}.info{grid-template-columns:1fr}.section-head h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="top">Independent product discovery • Amazon India shopping links</div>
+<header><div class="nav">
+  <div class="logo">SmartChoice <span>India</span></div>
+  <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products and categories..." aria-label="Search products"><button type="submit">Search</button></form>
+</div></header>
+<main>
+<section class="hero"><div class="hero-inner">
+ <div><div class="eyebrow">Make everyday shopping simpler</div><h1>Find your next<br>smart choice.</h1><p>Explore useful picks across tech, home, fashion and everyday essentials. Compare your options and shop on Amazon India.</p></div>
+ <div class="hero-art" aria-hidden="true">🛍️</div>
+</div></section>
+<div class="wrap">
+<div class="disclosure"><strong>Affiliate disclosure:</strong> SmartChoice India participates in the Amazon Associates Program. As an Amazon Associate, we may earn from qualifying purchases. This does not change the price you pay.</div>
+<div class="section-head"><div><h2>Explore product picks</h2><p>Browse categories and open Amazon to see current details.</p></div></div>
+<div class="filters" id="filters"></div>
+<div class="grid" id="productGrid"></div>
+<div class="empty" id="empty">No matching products. Try another search or category.</div>
+<section class="info">
+ <article><b>🔎 Discover</b><p>Browse product ideas by category and search for what you need.</p></article>
+ <article><b>🛒 Shop on Amazon</b><p>Product buttons take you to Amazon India, where you can check current price and availability.</p></article>
+ <article><b>💡 Choose confidently</b><p>Review product specifications, seller information and customer feedback before buying.</p></article>
+</section>
+<p class="small">Product names and categories are examples for discovery. This site does not claim to test, endorse or guarantee any product. Amazon prices and availability can change; check Amazon for the latest information.</p>
+</div>
+</main>
+<footer><div class="foot"><div><strong>SmartChoice India</strong><p>Useful product discovery for everyday shopping in India.</p><p>Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p></div><div><a href="#disclosure" id="disclosureLink">Affiliate disclosure</a> &nbsp;·&nbsp; <a href="mailto:hello@example.com">Contact</a><p>© <span id="year"></span> SmartChoice India</p></div></div></footer>
+<dialog id="setup"><h2>Set up your affiliate tracking ID</h2><p class="small">After joining Amazon Associates India, enter your tracking ID here. It is usually shown in your Associates account. This setting is saved only in this browser.</p><label for="tagInput">Amazon.in tracking ID</label><input id="tagInput" placeholder="yourstore-21"><p class="small">Until you add your ID, buttons open Amazon search pages without affiliate tracking.</p><button id="saveTag">Save tracking ID</button> <button id="closeSetup" style="background:#e9edf5;color:#24334d">Close</button></dialog>
+<script>
+const products = [
+ {name:"Wireless Earbuds",cat:"Electronics",icon:"🎧",desc:"Explore wireless audio options for calls, music and daily use.",q:"wireless earbuds"},
+ {name:"Smartphone Accessories",cat:"Electronics",icon:"📱",desc:"Find chargers, cases, cables and useful mobile accessories.",q:"mobile phone accessories"},
+ {name:"Laptop & Computer Essentials",cat:"Electronics",icon:"💻",desc:"Browse keyboards, mice, laptop stands and work accessories.",q:"laptop computer accessories"},
+ {name:"Smart Watches",cat:"Electronics",icon:"⌚",desc:"Explore smart watches and fitness bands across price ranges.",q:"smart watch"},
+ {name:"Kitchen Organisers",cat:"Home & Kitchen",icon:"🍽️",desc:"Discover storage, organisers and practical kitchen helpers.",q:"kitchen storage organiser"},
+ {name:"Mixer Grinders",cat:"Home & Kitchen",icon:"🥣",desc:"Compare mixer grinders and food preparation appliances.",q:"mixer grinder"},
+ {name:"Water Bottles",cat:"Home & Kitchen",icon:"🚰",desc:"Browse reusable bottles for home, office and travel.",q:"water bottle"},
+ {name:"Home Lighting",cat:"Home & Kitchen",icon:"💡",desc:"Explore lamps, LED lights and lighting accessories.",q:"home led lights"},
+ {name:"Men's Casual Wear",cat:"Fashion",icon:"👕",desc:"Find casual clothing options for everyday wear.",q:"men casual clothing"},
+ {name:"Men's Shorts",cat:"Fashion",icon:"🩳",desc:"Browse men's shorts for casual and active use.",q:"men shorts"},
+ {name:"Backpacks",cat:"Fashion",icon:"🎒",desc:"Explore backpacks for college, commuting and travel.",q:"backpack"},
+ {name:"Watches",cat:"Fashion",icon:"⌚",desc:"Discover watches in different styles and designs.",q:"men watches"},
+ {name:"Fitness Accessories",cat:"Sports & Fitness",icon:"🏋️",desc:"Browse home workout and fitness accessories.",q:"fitness accessories"},
+ {name:"Yoga Mats",cat:"Sports & Fitness",icon:"🧘",desc:"Explore yoga mats and exercise essentials.",q:"yoga mat"},
+ {name:"Books & Learning",cat:"Books",icon:"📚",desc:"Find books for learning, skills and personal interests.",q:"popular books India"},
+ {name:"Car Accessories",cat:"Everyday",icon:"🚗",desc:"Browse practical accessories for cars and travel.",q:"car accessories"}
+];
+const categories=["All","Electronics","Home & Kitchen","Fashion","Sports & Fitness","Books","Everyday"];
+let active="All", search="";
+const grid=document.getElementById("productGrid"), filters=document.getElementById("filters");
+function getTag(){return localStorage.getItem("smartchoice_amazon_tag")||""}
+function amazonUrl(q){const tag=getTag().trim();return "https://www.amazon.in/s?"+new URLSearchParams({k:q,...(tag?{tag}: {})}).toString()}
+function renderFilters(){filters.innerHTML="";categories.forEach(c=>{const b=document.createElement("button");b.className="filter"+(active===c?" active":"");b.textContent=c;b.onclick=()=>{active=c;renderFilters();renderProducts()};filters.appendChild(b)})}
+function renderProducts(){
+ const items=products.filter(p=>(active==="All"||p.cat===active)&&(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(search));
+ grid.innerHTML="";
+ items.forEach(p=>{
+  const card=document.createElement("article");card.className="product";
+  const visual=document.createElement("div");visual.className="visual";visual.textContent=p.icon;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=p.cat;visual.appendChild(tag);
+  const body=document.createElement("div");body.className="pbody";
+  const cat=document.createElement("div");cat.className="category";cat.textContent=p.cat;
+  const title=document.createElement("h3");title.textContent=p.name;
+  const desc=document.createElement("p");desc.textContent=p.desc;
+  const link=document.createElement("a");link.className="buy";link.textContent="View on Amazon";link.href=amazonUrl(p.q);link.target="_blank";link.rel="nofollow sponsored noopener";
+  body.append(cat,title,desc,link);card.append(visual,body);grid.appendChild(card);
+ });
+ document.getElementById("empty").style.display=items.length?"none":"block";
+}
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();search=document.getElementById("searchInput").value.trim().toLowerCase();renderProducts()});
+document.getElementById("year").textContent=new Date().getFullYear();
+const dlg=document.getElementById("setup");
+document.getElementById("disclosureLink").addEventListener("click",e=>{e.preventDefault();dlg.showModal();document.getElementById("tagInput").value=getTag()});
+document.getElementById("saveTag").onclick=()=>{const v=document.getElementById("tagInput").value.trim();if(v)localStorage.setItem("smartchoice_amazon_tag",v);else localStorage.removeItem("smartchoice_amazon_tag");dlg.close();renderProducts()};
+document.getElementById("closeSetup").onclick=()=>dlg.close();
+renderFilters();renderProducts();
+</script>
+</body>
+</html>
